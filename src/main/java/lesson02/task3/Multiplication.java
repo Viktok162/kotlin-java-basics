@@ -1,4 +1,4 @@
-package lesson02.task3;
+package lesson02.task3; //Multiplication
 
 import java.util.Scanner;
 
