@@ -1,4 +1,4 @@
-package lesson02.task4;
+package lesson02.task4; //Fibonacci
 
 import java.util.Scanner;
 
