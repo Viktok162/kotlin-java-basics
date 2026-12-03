@@ -1,4 +1,4 @@
-package lesson02.task2;
+package lesson02.task2; //Student_score
 
 import java.util.Scanner;
 
