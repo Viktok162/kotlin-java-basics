@@ -1,0 +1,27 @@
+package lesson02.task2;
+
+import java.util.Scanner;
+
+public class Student_score {
+    static void main() {
+        Scanner scan = new Scanner(System.in);
+        int points;
+
+        IO.println("Программа определения оценки студента по баллам.");
+        IO.print("Введите количество баллов: ");
+        points = scan.nextInt();
+        if (points >= 90 && points <= 100)
+            IO.println("Оценка A");
+        if (points >= 75 && points <= 89)
+            IO.println("Оценка B");
+        if (points >= 50 && points <= 74)
+            IO.println("Оценка C");
+        if (points >= 30 && points <= 49)
+            IO.println("Оценка D");
+        if (points >= 0 && points <= 29)
+            IO.println("Оценка F");
+        if (points > 100 || points < 0)
+            IO.println("Ошибка ввода баллов.");
+        scan.close();
+    }
+}
