@@ -1,4 +1,4 @@
-package lesson02.task1;
+package lesson02.task1; //Rectangle
 
 import java.util.Scanner;
 
