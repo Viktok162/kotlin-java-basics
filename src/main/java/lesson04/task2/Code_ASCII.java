@@ -7,6 +7,7 @@ public class Code_ASCII {
         Scanner scan = new Scanner(System.in);
 
 
+
         scan.close();
     }
 
