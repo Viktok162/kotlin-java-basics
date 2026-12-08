@@ -1,4 +1,4 @@
-package lesson04.task1;
+package lesson04.task1;//
 
 import java.util.Scanner;
 
