@@ -21,22 +21,23 @@ public class Word_order {
         counter1 = subPhrase.indexOf(" ");
         counter2 = subPhrase.lastIndexOf(" ");
 
-        while (counter2 >= counter1) {
+        do {
 
-            counter2 = subPhrase.lastIndexOf(" ");
             IO.println("счетчик: " + counter2);
             word = subPhrase.substring(counter2 + 1, phraseLength);
             newPhrase.append(word).append(" ");
             subPhrase.delete(counter2, phraseLength);
             phraseLength = subPhrase.length();
-        }//} while (counter > 1);
+            counter2 = subPhrase.lastIndexOf(" ");
 
-//        counter = subPhrase.lastIndexOf(" ");
-//        IO.println("счетчик: " + counter);
-//        word = subPhrase.substring(counter + 1, phraseLength);
-//        newPhrase.append(word).append(" ");
-//        subPhrase.delete(counter, phraseLength);
-//        phraseLength = subPhrase.length();
+        } while (counter2 >= counter1);
+
+        counter2 = subPhrase.lastIndexOf(" ");
+        IO.println("счетчик: " + counter2);
+        word = subPhrase.substring(counter2 + 1, phraseLength);
+        newPhrase.append(word).append(" ");
+        subPhrase.delete(counter2, phraseLength);
+        phraseLength = subPhrase.length();
 
         IO.println("Новая фраза: " + newPhrase);
 
