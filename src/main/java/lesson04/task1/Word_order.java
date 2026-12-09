@@ -8,8 +8,7 @@ public class Word_order {
         String word;
         StringBuilder subPhrase = new StringBuilder();
         StringBuilder newPhrase = new StringBuilder();
-        int counter1;
-        int counter2;
+        int counter;
         int phraseLength;
         Scanner scan = new Scanner(System.in);
 
@@ -17,34 +16,23 @@ public class Word_order {
         IO.print("Введите фразу: ");
         phrase = scan.nextLine().strip();
         phraseLength = phrase.length();
-        subPhrase.append(phrase);
-        counter1 = subPhrase.indexOf(" ");
-        counter2 = subPhrase.lastIndexOf(" ");
+        counter = phraseLength - phrase.replace(" ", "").length();
 
-        do {
+        if (counter < 1) {
+            IO.println("Ошибка ввода.");
+        } else {
 
-            IO.println("счетчик: " + counter2);
-            word = subPhrase.substring(counter2 + 1, phraseLength);
-            newPhrase.append(word).append(" ");
-            subPhrase.delete(counter2, phraseLength);
-            phraseLength = subPhrase.length();
-            counter2 = subPhrase.lastIndexOf(" ");
+            subPhrase.append(phrase);
 
-        } while (counter2 >= counter1);
+            for (int i = counter; i > 0; i--) {//
+                word = subPhrase.substring(subPhrase.lastIndexOf(" ") + 1);
+                newPhrase.append(word).append(" ");
+                subPhrase.delete(subPhrase.lastIndexOf(" "), phraseLength);
+                phraseLength = subPhrase.length();
+            }
 
-        counter2 = subPhrase.lastIndexOf(" ");
-        IO.println("счетчик: " + counter2);
-        word = subPhrase.substring(counter2 + 1, phraseLength);
-        newPhrase.append(word).append(" ");
-        subPhrase.delete(counter2, phraseLength);
-        phraseLength = subPhrase.length();
-
-        IO.println("Новая фраза: " + newPhrase);
-
-
-
-        //} else IO.print("Ошибка ввода.");
-
+            IO.println("Новая фраза: " + newPhrase.append(subPhrase));
+        }
         scan.close();
     }
 }
