@@ -1,6 +1,6 @@
 package lesson04.task2;
-import java.util.Scanner;
 
+import java.util.Scanner;
 
 public class Code_ASCII {
     static void main() {
@@ -15,20 +15,19 @@ public class Code_ASCII {
         counter = phrase.length();
         IO.print("код ASCII: ");
 
-        for (int i = 0; i < counter; i++ ){
+        for (int i = 0; i < counter; i++) {
             char let = phrase.charAt(i);
-            IO.print((int)let + " ");
+            IO.print((int) let + " ");
         }
         IO.println("");
 
         IO.println("\nПреобразование кода ASCII в символы.");
         IO.print("Введите коды ASCII (0 - exit): ");
-        while (true) {
+        do {
             code = scan.nextInt();
-            IO.print((char)code);
+            IO.print((char) code);
 
-            if (code == 0) break;
-        }
+        } while (code != 0);
         IO.println("");
         scan.close();
     }
