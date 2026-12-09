@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Word_order {
     static void main() {
         String phrase;
-        String word;
+
         StringBuilder subPhrase = new StringBuilder();
         StringBuilder newPhrase = new StringBuilder();
         int counter;
@@ -16,7 +16,7 @@ public class Word_order {
         IO.print("Введите фразу: ");
         phrase = scan.nextLine().strip();
         phraseLength = phrase.length();
-        counter = phraseLength - phrase.replace(" ", "").length();
+        counter = phrase.length() - phrase.replace(" ", "").length();
 
         if (counter < 1) {
             IO.println("Ошибка ввода.");
@@ -24,11 +24,9 @@ public class Word_order {
 
             subPhrase.append(phrase);
 
-            for (int i = counter; i > 0; i--) {//
-                word = subPhrase.substring(subPhrase.lastIndexOf(" ") + 1);
-                newPhrase.append(word).append(" ");
-                subPhrase.delete(subPhrase.lastIndexOf(" "), phraseLength);
-                phraseLength = subPhrase.length();
+            for (int i = counter; i > 0; i--) {
+                newPhrase.append(subPhrase.substring(subPhrase.lastIndexOf(" ") + 1)).append(" ");
+                subPhrase.delete(subPhrase.lastIndexOf(" "),subPhrase.length());
             }
 
             IO.println("Новая фраза: " + newPhrase.append(subPhrase));
