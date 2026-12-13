@@ -9,13 +9,13 @@ public class Word_order {
         StringBuilder subPhrase = new StringBuilder();
         StringBuilder newPhrase = new StringBuilder();
         int counter;
-        int phraseLength;
+        //int phraseLength;
         Scanner scan = new Scanner(System.in);
 
         IO.println("\nПрограмма для изменения порядка слов в заданной фразе.");
         IO.print("Введите фразу: ");
         phrase = scan.nextLine().strip();
-        phraseLength = phrase.length();
+        //phraseLength = phrase.length();
         counter = phrase.length() - phrase.replace(" ", "").length();
 
         if (counter < 1) {
