@@ -10,7 +10,10 @@ public class Max_Min {
         int iMin = 0;
         Scanner scan = new Scanner(System.in);
 
-        System.out.println("\nПрограмма определения максимального и минимального" + "\nэлементов числового массива и их индексов.");
+        System.out.println("""
+                
+                Программа определения максимального и минимального
+                элементов числового массива и их индексов.""");
         System.out.print("Введите размер массива: ");
         int n = scan.nextInt();
         int[] a = new int[n];
