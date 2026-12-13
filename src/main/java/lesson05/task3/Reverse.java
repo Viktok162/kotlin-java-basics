@@ -14,7 +14,7 @@ public class Reverse {
 
         int n = scan.nextInt();
         int[] a = new int[n];
-        int count = n/2;
+
         System.out.print("Введите массив чисел: ");
         for (int i = 0; i < n; i++) {
             a[i] = scan.nextInt();
