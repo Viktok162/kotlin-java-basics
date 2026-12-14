@@ -23,7 +23,7 @@ public class Negative_forward {
 
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
-        for (int i = 0; i < a.length; i++) {
+        for (int i : a) {
             if (a[i] < 0) {
                 b[j] = a[i]; j++;
             }
