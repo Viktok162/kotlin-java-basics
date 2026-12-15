@@ -25,9 +25,9 @@ public class Frequency_sorting {
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
         int max = a[0];         // определение максимального значения в массиве
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] > max) {
-                max = a[i];
+        for (int i : a) {
+            if (i > max) {
+                max = i;
             }
         }
 
@@ -45,11 +45,12 @@ public class Frequency_sorting {
             }
         }
 
+        // создание промежуточного массива b с сортировкой элементов по возрастанию
         do {
             // определение значения следующего за минимальным
-            for (int i = 0; i < a.length; i++) {
-                if (a[i] > min)
-                    minPro = a[i];
+            for (int i : a) {
+                if (i > min)
+                    minPro = i;
                 for (int k = 0; k < a.length - 1; k++) {
                     if (a[k] > min && a[k] < minPro) minPro = a[k];
                 }
