@@ -21,6 +21,7 @@ public class Frequency_sorting {
         for (int i = 0; i < n; i++) {
             a[i] = scan.nextInt();
         }
+        scan.close();
 
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
@@ -69,6 +70,34 @@ public class Frequency_sorting {
         } while (max > min);
 
         System.out.println("Новый массив: " + Arrays.toString(b));
-        scan.close();
+
+        int freMax = 0;
+        int fre;
+        int ind = 0;
+
+        for(int i = 0; i < b.length; i++){
+            fre = 1;
+            for(int l = i + 1; l < b.length; l++){
+                if (b[i] == b[l]) fre++;
+            }
+            if(freMax < fre) {
+                freMax = fre;
+                ind = i;
+            }
+        }
+        System.out.println("Частота: " + freMax + ", индекс: " + ind);
+
+        for (int i = 0; i < freMax; i++){
+            c[i] = b[ind];
+        }
+        System.out.println("Массив с: " + Arrays.toString(c));
+
+
+
+
+
+
+
+
     }
 }
