@@ -15,9 +15,6 @@ public class Frequency_sorting {
         int[] a = new int[n];
         int[] b = new int[n];
         int[] c = new int[n];
-//        int quanti = 1;
-//        int max = 1;
-//        int iMax = 0;
         int minPro = 0;
 
         System.out.print("Введите массив чисел: ");
@@ -27,8 +24,12 @@ public class Frequency_sorting {
 
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
-
-
+        int max = a[0];         // определение максимального значения в массиве
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] > max) {
+                max = a[i];
+            }
+        }
 
         int min = a[0];      // определение минимального значения в массиве
         int min1;
@@ -43,53 +44,30 @@ public class Frequency_sorting {
                 j++;
             }
         }
-                        // определение значения следующего за минимальным
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] > min)
-                minPro = a[i];
-            for (int k = 0; k < a.length - 1; k++) {
-                if (a[k] > min && a[k] < minPro) minPro = a[k];
+
+        do {
+            // определение значения следующего за минимальным
+            for (int i = 0; i < a.length; i++) {
+                if (a[i] > min)
+                    minPro = a[i];
+                for (int k = 0; k < a.length - 1; k++) {
+                    if (a[k] > min && a[k] < minPro) minPro = a[k];
+                }
             }
-        }
-        min1 = minPro;
+            min1 = minPro;
 
-                        // дополнение массива b следующим значением
-
-        for (int i : a) {
-            if (i == min1) {
-                b[j] = i;
-                j++;
-                if (j == a.length) break;
+            // дополнение массива b следующим значением
+            for (int i : a) {
+                if (i == min1) {
+                    b[j] = i;
+                    j++;
+                    if (j == a.length) break;
+                }
             }
-        }
-        min = min1;
+            min = min1;
+        } while (max > min);
 
-
-        System.out.println("\nНовый массив: " + Arrays.toString(b));
+        System.out.println("Новый массив: " + Arrays.toString(b));
         scan.close();
     }
 }
-
-//        for (int i = 0; i < a.length; i++) {
-//            quanti =1;
-//            x = a[i];
-//            for (int j = i + 1; j < a.length; j++){
-//                if(a[j] == x) quanti++;
-//            }
-//            b[i] = quanti;
-//        }
-//        System.out.println("\nНовый массив: " + Arrays.toString(b));
-
-//        for (int i = 0; i < b.length; i++) {
-//            if (b[i] > max) {
-//                max = b[i];
-//                iMax = i;
-//            }
-//        }
-//        for (int i = 0; i < max; i++){
-//            c[i] = a[iMax];
-//        }
-
-
-//
-
