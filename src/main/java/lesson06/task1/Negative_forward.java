@@ -34,7 +34,7 @@ public class Negative_forward {
             }
         }
 
-        System.out.println("\nНовый массив: " + Arrays.toString(b));
+        System.out.println("Новый массив: " + Arrays.toString(b));
 
         scan.close();
     }
