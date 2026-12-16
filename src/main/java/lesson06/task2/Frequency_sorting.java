@@ -6,22 +6,24 @@ import java.util.Scanner;
 public class Frequency_sorting {
     static void main() {
 
-        Scanner scan = new Scanner(System.in);
-
-        System.out.println("\nПрограмма переставляет в массиве отрицательные числа вперёд.");
-        System.out.print("Введите размер массива: ");
-
-        int n = scan.nextInt();
-        int[] a = new int[n];
-        int[] b = new int[n];
-        int[] c = new int[n];
+//        Тестовый режим
+//        Scanner scan = new Scanner(System.in);
+//
+//        System.out.println("\nПрограмма переставляет в массиве отрицательные числа вперёд.");
+//        System.out.print("Введите размер массива: ");
+//
+//        int n = scan.nextInt();
+        int[] a = {5,3,2,1,0,3,2,1,4,3,-9};
+        int[] b = new int[11];
+        int[] c = new int[11];
         int minPro = 0;
 
-        System.out.print("Введите массив чисел: ");
-        for (int i = 0; i < n; i++) {
-            a[i] = scan.nextInt();
-        }
-        scan.close();
+//        Тестовый режим
+//        System.out.print("Введите массив чисел: ");
+//        for (int i = 0; i < n; i++) {
+//            a[i] = scan.nextInt();
+//        }
+//        scan.close();
 
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
