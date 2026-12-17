@@ -13,7 +13,7 @@ public class Frequency_sorting {
 //        System.out.print("Введите размер массива: ");
 //
 //        int n = scan.nextInt();
-        int[] a = {5,3,2,1,0,3,2,1,4,3,-9};
+        int[] a = {5, 3, 2, 1, 0, 3, 2, 1, 2, 3, -9};
         int[] b = new int[11];
         int[] c = new int[11];
         int minPro = 0;
@@ -73,33 +73,62 @@ public class Frequency_sorting {
 
         System.out.println("Новый массив: " + Arrays.toString(b));
 
+        // определение первого наиболее часто встречающегося элемента в начало массива C
+
         int freMax = 0;
-        int fre;
+        int fre = 0;
         int ind = 0;
 
-        for(int i = 0; i < b.length; i++){
+        for (int i = 0; i < b.length; i++) {
             fre = 1;
-            for(int l = i + 1; l < b.length; l++){
+            for (int l = i + 1; l < b.length; l++) {
                 if (b[i] == b[l]) fre++;
             }
-            if(freMax < fre) {
+            if (freMax < fre) {
                 freMax = fre;
                 ind = i;
             }
         }
         System.out.println("Частота: " + freMax + ", индекс: " + ind);
 
-        for (int i = 0; i < freMax; i++){
+        // запись первого элемента в массив С
+        for (int i = 0; i < freMax; i++) {
             c[i] = b[ind];
         }
-        System.out.println("Массив с: " + Arrays.toString(c));
+        System.out.println("Массив-1 с: " + Arrays.toString(c));
+
+        // определение второго элемента с той же частотой
+        for (int i = ind + freMax - 1; i < b.length; i++) {
+            fre = 1;
+            for (int l = i + 1; l < b.length; l++) {
+                if (b[i] == b[l]) fre++;
+            }
+            // запись второго элемента с той же частотой в массив С
+            if (fre == freMax) {
+                ind = i;
+                for (int k = freMax; k < freMax + freMax; k++) {
+                    c[k] = b[ind];
+                }
+            }
+        }
+
+        for (int i = 0; i < b.length; i++) {
+            fre = 1;
+            for (int l = i + 1; l < b.length; l++) {
+                if (b[i] == b[l]) fre++;
+            }
+            if (fre == freMax - 1) {
+                ind = i;
+                break;
+            }
+        }
 
 
 
 
+            System.out.println("Массив-2 с: " + Arrays.toString(c));
 
 
-
-
+        }
     }
-}
+
