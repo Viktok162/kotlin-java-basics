@@ -9,13 +9,16 @@ public class Frequency_sorting {
 //        Тестовый режим
 //        Scanner scan = new Scanner(System.in);
 //
-//        System.out.println("\nПрограмма переставляет в массиве отрицательные числа вперёд.");
+        System.out.println("\nПрограмма сортировки массива по частоте и по возрастанию элементов.");
 //        System.out.print("Введите размер массива: ");
 //
 //        int n = scan.nextInt();
-        int[] a = {5, 3, 2, 1, 6, 3, 2, 1, 2, 3, 4};
+        int[] a = {4, 3, 2, 1, 6, 3, 1, 2, 3, 5, 3};
         int[] b = new int[11];
         int[] c = new int[11];
+        int[] f = new int[11];
+        int ixSt = 0;
+        int maxF;
         int minPro = 0;
         int indC = 0;
 //        Тестовый режим
@@ -25,7 +28,7 @@ public class Frequency_sorting {
 //        }
 //        scan.close();
 
-        System.out.println("\nЗадан массив: " + Arrays.toString(a));
+        System.out.println("\nЗаданый массив:  " + Arrays.toString(a));
 
         int max = a[0];         // определение максимального значения в массиве
         for (int i : a) {
@@ -71,96 +74,50 @@ public class Frequency_sorting {
             min = min1;
         } while (max > min);
 
-        System.out.println("Новый массив: " + Arrays.toString(b));
+        //System.out.println("Промежуточный массив: " + Arrays.toString(b));
 
-        // перемещение первого наиболее часто встречающегося элемента в начало массива C
-
-        int freMax = 0;
-        int fre = 0;
-        int indB = 0;
-
+        // создание массива F
         for (int i = 0; i < b.length; i++) {
-            fre = 1;
+            int fre = 1;
             for (int l = i + 1; l < b.length; l++) {
                 if (b[i] == b[l]) fre++;
             }
-            if (freMax < fre) {
-                freMax = fre;
-                indB = i;
-            }
+            f[i] = fre;
         }
-        System.out.println("Частота: " + freMax + ", индекс: " + indB);
+        //System.out.println("Частотный массив-1: " + Arrays.toString(f));
 
-        // запись первого элемента в массив С
-        for (int i = 0; i < freMax; i++) {
-            c[i] = b[indB];
-            indC = i;
-        }
-        System.out.println("Массив-1 с: " + Arrays.toString(c));
-
-        // определение второго и следующего элементов с той же частотой
-        for (int i = indB + freMax; i < b.length; i++) {
-            fre = 1;
-            for (int l = i + 1; l < b.length; l++) {
-                if (b[i] == b[l]) fre++;
-            }
-            // запись второго и следующего элементов с той же частотой в массив С
-            if (fre == freMax) {
-                indC = indC + 1;
-                indB = i;
-                for (int k = indC; k < indC + freMax; k++) {
-                    c[k] = b[indB];
+        // Базовый цикл
+        do {
+            // определение наибольшего элемента в массиве F
+            maxF = f[0];
+            for (int i : f) {
+                if (i > maxF) {
+                    maxF = i;
                 }
-                indC = indC + freMax;
             }
-        }
-        System.out.println("Массив-2 с: " + Arrays.toString(c));
 
-        // определение элемента с меньшей частотой
-        freMax = freMax - 1;
-
-        for (int i = 0; i < b.length; i++) {
-            fre = 1;
-            for (int l = i + 1; l < b.length; l++) {
-                if (b[i] == b[l]) fre++;
-                if (fre == freMax + 1) i = i + freMax;
-            }
-            // дописываем элемент с меньшей частотой в массив С
-            if (fre == freMax) {
-
-                indB = i;
-                for (int k = indC; k < indC + freMax; k++) {
-                    c[k] = b[indB];
+            // формирование итогового массива
+            for (int i = 0; i < f.length; i++) {
+                if (f[i] == maxF) {
+                    int ixC;
+                    for (ixC = 0; ixC < maxF; ixC++) {
+                        c[ixC + ixSt] = b[i];
+                    }
+                    ixSt = ixSt + ixC;
                 }
-                indC = indC + freMax;
-
             }
-        }
-        // дописываем элемент с меньшей частотой в массив С
-        System.out.println("Массив-3 с: " + Arrays.toString(c));
+            //System.out.println("Массив-1 с: " + Arrays.toString(c));
 
-        // определение элемента с минимальной частотой
-        freMax = freMax - 1;
-
-        for (int i = 0; i < b.length; i++) {
-            fre = 1;
-            for (int l = i + 1; l < b.length; l++) {
-                if (b[i] == b[l]) fre++;
-                if (fre > freMax) break;
-            }
-            // дописываем элемент с меньшей частотой в массив С
-            if (fre == freMax) {
-
-                indB = i;
-                for (int k = indC; k < indC + freMax; k++) {
-                    c[k] = b[indB];
+            // крушение пирамид
+            for (int i = 0; i < f.length; i++) {
+                if (f[i] == maxF) {
+                    for (int y = 0; y < maxF; y++) {
+                        f[i + y] = 0;
+                    }
                 }
-                indC = indC + freMax;
-
             }
-        }
-        // дописываем элемент с меньшей частотой в массив С
-        System.out.println("Массив-4 с: " + Arrays.toString(c));
-        }
+            //System.out.println("Частотный массив-2: " + Arrays.toString(f));
+        } while (maxF > 1);
+        System.out.println("Итоговый массив: " + Arrays.toString(c));
     }
-
+}
