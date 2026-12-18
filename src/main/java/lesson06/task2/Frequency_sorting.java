@@ -20,7 +20,7 @@ public class Frequency_sorting {
         int ixSt = 0;
         int maxF;
         int minPro = 0;
-        int indC = 0;
+
 //        Тестовый режим
 //        System.out.print("Введите массив чисел: ");
 //        for (int i = 0; i < n; i++) {
@@ -30,14 +30,14 @@ public class Frequency_sorting {
 
         System.out.println("\nЗаданый массив:  " + Arrays.toString(a));
 
-        int max = a[0];         // определение максимального значения в массиве
+        int max = a[0];         // определение максимального значения в массиве a
         for (int i : a) {
             if (i > max) {
                 max = i;
             }
         }
 
-        int min = a[0];      // определение минимального значения в массиве
+        int min = a[0];      // определение минимального значения в массиве a
         int min1;
         for (int i : a) {
             if (i < min) min = i;
@@ -84,9 +84,8 @@ public class Frequency_sorting {
             }
             f[i] = fre;
         }
-        //System.out.println("Частотный массив-1: " + Arrays.toString(f));
 
-        // Базовый цикл
+        // Базовый цикл создания итогового массива
         do {
             // определение наибольшего элемента в массиве F
             maxF = f[0];
@@ -96,7 +95,7 @@ public class Frequency_sorting {
                 }
             }
 
-            // формирование итогового массива
+            // формирование итогового массива с
             for (int i = 0; i < f.length; i++) {
                 if (f[i] == maxF) {
                     int ixC;
@@ -106,7 +105,6 @@ public class Frequency_sorting {
                     ixSt = ixSt + ixC;
                 }
             }
-            //System.out.println("Массив-1 с: " + Arrays.toString(c));
 
             // крушение пирамид
             for (int i = 0; i < f.length; i++) {
@@ -116,8 +114,8 @@ public class Frequency_sorting {
                     }
                 }
             }
-            //System.out.println("Частотный массив-2: " + Arrays.toString(f));
         } while (maxF > 1);
+
         System.out.println("Итоговый массив: " + Arrays.toString(c));
     }
 }
