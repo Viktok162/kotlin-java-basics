@@ -7,7 +7,7 @@ public class Palindrome {
     static void main() {
 
         Scanner scan = new Scanner(System.in);
-        boolean palin = true;
+
 
         System.out.println("\nПрограмма проверяет, читается ли массив одинаково с обеих сторон.");
         System.out.print("Введите размер массива: ");
@@ -18,22 +18,22 @@ public class Palindrome {
         for (int i = 0; i < n; i++) {
             a[i] = scan.nextInt();
         }
+        scan.close();
 
         System.out.println("\nЗадан массив: " + Arrays.toString(a));
 
+        boolean isPalindrome = true;
         for (int i = 0; i < a.length / 2; i++) {
             if (a[i] != a[a.length - 1 - i]) {
-                palin = false;
+                isPalindrome = false;
                 break;
             }
         }
 
-        if (palin) {
+        if (isPalindrome) {
             System.out.println("Это массив-палиндром.");
         } else {
             System.out.println("Это обычный массив.");
         }
-
-        scan.close();
     }
 }
