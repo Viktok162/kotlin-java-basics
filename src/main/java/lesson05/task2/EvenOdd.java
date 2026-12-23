@@ -3,7 +3,7 @@ package lesson05.task2;
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Even_Odd {
+public class EvenOdd {
     static void main() {
 
         int even = 0;
