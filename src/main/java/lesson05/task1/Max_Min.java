@@ -3,7 +3,7 @@ package lesson05.task1;
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Max_Min {
+public class maxMin {
     static void main() {
 
         int iMax = 0;
