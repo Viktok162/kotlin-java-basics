@@ -8,14 +8,16 @@ public class FrequencySorting {
 //        Тестовый режим
 //        Scanner scan = new Scanner(System.in);
 //
-        System.out.println("\nПрограмма сортировки массива по частоте и по возрастанию элементов.");
+        System.out.println("\nПрограмма сортировки по частоте и по возрастанию \nэлементов массива положительных чисел.");
 //        System.out.print("Введите размер массива: ");
 //
 //        int n = scan.nextInt();
-        int[] a = {4, 9, 0, 7, 2, 5, 8, 1, 6, 3, 7};
+        int[] a = {5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5};
         // 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
         // 4, 3, 2, 1, 6, 3, 1, 2, 3, 5, 7
         // 4, 9, 0, 7, 2, 5, 8, 1, 6, 3, 7
+       // 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 9
+
         int[] b = new int[11];
         int[] c = new int[11];
         int[] f = new int[11];
@@ -49,7 +51,7 @@ public class FrequencySorting {
         for (int i : a) {
             if (i == min) {
                 b[j] = i;
-                j++;
+                if (j < a.length - 1) j++;  // FIX, определение границ массива
             }
         }
 
@@ -59,7 +61,7 @@ public class FrequencySorting {
             for (int i : a) {
                 if (i > min)
                     minPro = i;
-                for (int k = 0; k < a.length - 1; k++) {
+                for (int k = 0; k < a.length-1; k++) {    // FIX было: k < a.length-1
                     if (a[k] > min && a[k] < minPro) minPro = a[k];
                 }
             }
