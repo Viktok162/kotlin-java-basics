@@ -21,5 +21,5 @@
 
 * **`lesson06`** — Массивы:
   * `task1` — `Negative_forward` (перенос отрицательных элементов в начало)
-  * `task2` — `Frequency_sorting` (сортировка по частоте встречаемости)
-  * `task3` — `Min_permutations` (минимум перестановок)
+  * `task2` — `FrequencySorting` (сортировка по частоте встречаемости)
+  * `task3` — `MinPermutations` (минимум перестановок)

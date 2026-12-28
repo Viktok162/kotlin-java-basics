@@ -3,7 +3,7 @@ package lesson06.task1;
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Negative_forward {
+public class NegativeForward {
     static void main() {
 
         Scanner scan = new Scanner(System.in);

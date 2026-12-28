@@ -1,9 +1,8 @@
 package lesson06.task2;
 
 import java.util.Arrays;
-import java.util.Scanner;
 
-public class Frequency_sorting {
+public class FrequencySorting {
     static void main() {
 
 //        Тестовый режим
@@ -13,7 +12,10 @@ public class Frequency_sorting {
 //        System.out.print("Введите размер массива: ");
 //
 //        int n = scan.nextInt();
-        int[] a = {4, 3, 2, 1, 6, 3, 1, 2, 3, 5, 3};
+        int[] a = {4, 9, 0, 7, 2, 5, 8, 1, 6, 3, 7};
+        // 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+        // 4, 3, 2, 1, 6, 3, 1, 2, 3, 5, 7
+        // 4, 9, 0, 7, 2, 5, 8, 1, 6, 3, 7
         int[] b = new int[11];
         int[] c = new int[11];
         int[] f = new int[11];
@@ -70,8 +72,7 @@ public class Frequency_sorting {
                     j++;
                     if (j == a.length) break;
                 }
-            }
-            min = min1;
+            }min = min1;
         } while (max > min);
 
         //System.out.println("Промежуточный массив: " + Arrays.toString(b));
